@@ -1,13 +1,14 @@
-# SuperBizAgent — OnCall 智能运维 Agent
+# OnCall · Python
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) · **简体中文** · [![CI](https://github.com/EthyleneC2H4/oncall-python/actions/workflows/ci.yml/badge.svg)](https://github.com/EthyleneC2H4/oncall-python/actions/workflows/ci.yml)
 
-> 基于 FastAPI + LangGraph 构建的生产形态 AIOps 助手：三种 Agent 范式跑在统一运行时上，混合检索带优雅降级阶梯，长期记忆 + 结构化规划 + 工具治理，三层评估体系。
+基于 FastAPI 和 LangGraph 的 SuperBizAgent Python 实现。它结合运维手册、运行日志与工具调用，支持 ReAct、计划执行和并行专家三种模式。[Java 版本](https://github.com/EthyleneC2H4/oncall-java) 使用 Spring Boot 与 Spring AI。
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
-![FastAPI](https://img.shields.io/badge/FastAPI-green.svg)
-![LangGraph](https://img.shields.io/badge/LangGraph-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)
+## 跟踪一次 CPU 告警
+
+当 CPU 使用率连续 5 分钟超过 80%，[HighCPUUsage 手册](aiops-docs/cpu_high_usage.md) 建议先确定时间范围，再查日志并分析进程。可以从“CPU 持续 95% 怎么排查？”开始，沿着[诊断流程](app/agent/aiops/)查看工具返回了哪些证据、哪些结论仍需验证。
+
+[评测目录](eval/) 包括诊断题和负例。缺少轨迹、答案或金标时，部分套件会显示 `SKIPPED`，这些项目不计为通过。
 
 ## 核心亮点
 

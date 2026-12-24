@@ -1,13 +1,14 @@
-# SuperBizAgent — OnCall AI Agent
+# OnCall · Python
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [![CI](https://github.com/EthyleneC2H4/oncall-python/actions/workflows/ci.yml/badge.svg)](https://github.com/EthyleneC2H4/oncall-python/actions/workflows/ci.yml)
 
-> A production-shaped AIOps assistant built on FastAPI + LangGraph: three agent paradigms on one unified runtime, hybrid RAG with a graceful degradation ladder, long-term memory, structured planning with tool governance, and a three-layer evaluation harness.
+The Python implementation of SuperBizAgent uses FastAPI and LangGraph to investigate alerts with runbooks, logs and tool calls. Choose between ReAct, plan-and-execute and parallel specialists. The [Java implementation](https://github.com/EthyleneC2H4/oncall-java) uses Spring Boot and Spring AI.
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
-![FastAPI](https://img.shields.io/badge/FastAPI-green.svg)
-![LangGraph](https://img.shields.io/badge/LangGraph-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)
+## Trace a CPU alert
+
+The [HighCPUUsage runbook](aiops-docs/cpu_high_usage.md) starts when CPU use stays above 80% for five minutes. Ask “How should I investigate sustained 95% CPU usage?” and follow the [diagnostic flow](app/agent/aiops/) from the time window to log queries and process-level evidence.
+
+The [evaluation directory](eval/) includes diagnostic and negative cases. Suites missing required traces, answers or reference data can return `SKIPPED`. Count these separately from passing checks.
 
 ## Highlights
 
